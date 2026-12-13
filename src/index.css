@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-neon: var(--neon);
+  --color-ember: var(--ember);
+  --color-amber: var(--amber);
+}
+
+@theme {
+  --font-script: "Great Vibes", "Brush Script MT", cursive;
+  --font-display: "Playfair Display", Georgia, serif;
+  --animate-flicker: flicker 5s infinite;
+
+  @keyframes flicker {
+    0%, 45%, 100% { opacity: 0.55; }
+    50% { opacity: 0.2; }
+    55% { opacity: 0.6; }
+    70% { opacity: 0.35; }
+  }
+}
+
+:root {
+  --bg: #f3ede0;
+  --panel: #fffaf0;
+  --line: #d6c9b0;
+  --ink: #1c1a17;
+  --muted: #5f5a50;
+  --neon: #0b7a47;
+  --ember: #b3182f;
+  --amber: #9a5f08;
+}
+
+.dark {
+  --bg: #050807;
+  --panel: #0b100e;
+  --line: #1d2a24;
+  --ink: #efe9dc;
+  --muted: #8f9a92;
+  --neon: #2bff88;
+  --ember: #d7263d;
+  --amber: #f2a541;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink antialiased leading-relaxed;
+  }
+
+  h1, h2, h3 {
+    @apply font-display italic;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-block cursor-pointer border border-neon bg-transparent px-6 py-2 text-sm uppercase tracking-widest text-neon transition hover:bg-neon hover:text-bg;
+  }
+
+  .btn-ember {
+    @apply border-ember text-ember hover:bg-ember hover:text-white;
+  }
+
+  .card {
+    @apply border border-l-4 border-line border-l-neon bg-panel p-6 transition duration-300 hover:-translate-y-1 hover:border-l-amber;
+  }
+
+  .tag {
+    @apply border border-line px-2 py-0.5 text-xs uppercase tracking-wider text-amber;
+  }
+
+  .field {
+    @apply w-full border border-line bg-bg px-3 py-2 text-ink outline-none focus:border-neon;
+  }
+}
