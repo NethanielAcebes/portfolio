@@ -1,8 +1,11 @@
+/* This loads the two Google fonts: Great Vibes for the script titles and Playfair Display for headings. */
 @import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap");
 @import "tailwindcss";
 
+/* Dark mode turns on when the html tag has the dark class. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* This turns our color variables and fonts into Tailwind classes like bg-bg and text-neon. */
 @theme inline {
   --color-bg: var(--bg);
   --color-panel: var(--panel);
@@ -24,6 +27,7 @@
   }
 }
 
+/* These are the light mode colors, a soft beige that is easy on the eyes. */
 :root {
   --bg: #e8dcc3;
   --panel: #f0e6d0;
@@ -37,6 +41,7 @@
   --glow-b: rgba(11, 122, 71, 0.08);
 }
 
+/* These are the dark mode colors. They replace the light ones when the dark class is on. */
 .dark {
   --bg: #050807;
   --panel: #0b100e;
@@ -52,7 +57,9 @@
 
 @layer base {
   html {
+    /* Smooth scrolling when a nav link is clicked. */
     scroll-behavior: smooth;
+    /* This keeps the scrollbar space reserved, so the page does not jump when the popup opens. */
     scrollbar-gutter: stable;
   }
 
@@ -60,14 +67,17 @@
     @apply bg-bg text-ink antialiased leading-relaxed;
   }
 
+  /* All headings use the Playfair italic font by default. */
   h1, h2, h3 {
     @apply font-display italic;
   }
 
+  /* This leaves room for the fixed navbar when a section is scrolled into view. */
   section[id] {
     scroll-margin-top: 4rem;
   }
 
+  /* This draws a faint film grain over the whole page. */
   body::after {
     content: "";
     position: fixed;
@@ -79,6 +89,7 @@
   }
 }
 
+/* These are reusable styles, so we do not repeat long class lists in every component. */
 @layer components {
   .btn {
     @apply inline-block cursor-pointer border border-neon bg-transparent px-6 py-2 text-sm uppercase tracking-widest text-neon transition hover:bg-neon hover:text-bg;
@@ -100,17 +111,20 @@
     @apply w-full border border-line bg-bg px-3 py-2 text-ink outline-none focus:border-neon;
   }
 
+  /* A soft green glow behind the section titles and my name. */
   .glow {
     text-shadow: 0 0 18px color-mix(in srgb, var(--neon) 40%, transparent);
   }
 }
 
+/* The hero background uses two soft color glows. The colors come from the variables above. */
 .hero-glow {
   background:
     radial-gradient(ellipse at 80% 30%, var(--glow-a), transparent 55%),
     radial-gradient(ellipse at 15% 80%, var(--glow-b), transparent 50%);
 }
 
+/* Sections start hidden and a bit lower, then fade up when they come into view. */
 .reveal {
   opacity: 0;
   transform: translateY(48px);
@@ -122,6 +136,7 @@
   transform: none;
 }
 
+/* People who turned on reduced motion in their system get no animation. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

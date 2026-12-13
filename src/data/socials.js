@@ -1,3 +1,7 @@
+// The social links are stored in an array of objects, so the Contact section and the Footer can both use them.
+// "srcs" is a list of image links. If the first one fails to load, the next one is tried.
+// "mail: true" means the entry is an email, so it is shown as text and not as a logo.
+// Instagram has no image links because its icon is drawn as SVG in Icon.jsx.
 const socials = [
   {
     id: 1,
@@ -57,4 +61,5 @@ const socials = [
   },
 ];
 
+// This exports the array so other files can import it.
 export default socials;

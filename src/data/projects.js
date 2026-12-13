@@ -1,19 +1,20 @@
-// The projects are stored in an array of objects, so we can render them with .map().
+// The projects are stored in an array of objects, so we can show them with .map().
 // Each project has a unique id, which React uses as the key.
-// The category is used by the filter buttons, and the tags show the tech used.
+// The category is used by the filter buttons.
+// The tags show the tech used, and the search box also looks at them.
 // The highlights are shown inside the details popup.
-// If "live" is empty, the popup hides the Live Site button.
+// If "live" or "repo" is empty, the popup hides that button.
 const projects = [
   {
     id: 1,
     title: "Pahiram (React)",
     category: "Web App",
-    description: "A React rebuild of my USERDES Pahiram project, an equipment borrowing system.",
+    description: "I rebuilt my USERDES project using React.",
     tags: ["React", "Vite", "Tailwind CSS"],
     highlights: [
-      "Rebuilt the USERDES wireframe as reusable React components",
-      "Styled with Tailwind CSS and a mobile-first layout",
-      "Data rendered from arrays with .map()",
+      "Reusable components for each page and feature",
+      "State-driven borrowing, returns, chat and notifications",
+      "Responsive layout styled with Tailwind CSS",
     ],
     live: "",
     repo: "https://github.com/NethanielAcebes/pahiram-react",
@@ -22,25 +23,25 @@ const projects = [
     id: 2,
     title: "Pahiram (Bootstrap)",
     category: "Website",
-    description: "The original Pahiram website built from my USERDES wireframe.",
+    description: "I rebuilt my USERDES project using Bootstrap.",
     tags: ["HTML", "Bootstrap", "JavaScript"],
     highlights: [
-      "Responsive layout using the Bootstrap grid",
-      "Designed from a USERDES wireframe and user flow",
-      "Clean, consistent spacing and typography",
+      "Built from my own USERDES wireframe",
+      "Responsive Bootstrap grid, navbar, cards and forms",
+      "JavaScript for the interactive parts",
     ],
     live: "",
-    repo: "https://github.com/NethanielAcebes/Pahiram",
+    repo: "",
   },
   {
     id: 3,
     title: "MOBPROG Personal Profile",
     category: "Website",
-    description: "A Wong Kar-wai inspired profile site with a looping film-strip gallery and a night and day theme.",
+    description: "A website that I made for my MOBPROG midterms.",
     tags: ["React", "Router", "Sass", "Vercel"],
     highlights: [
+      "Wong Kar-wai inspired design with a looping film-strip gallery and a night and day theme",
       "Uses Context, useReducer, Suspense, a HOC, a Portal and forwardRef",
-      "Click-to-zoom lightbox and scroll-triggered animations",
       "Validated with the W3C HTML and CSS validators",
     ],
     live: "https://mobprog-it-252-react-w3schools-git-feature-2-d75746-apcndacebes.vercel.app/",
@@ -50,12 +51,11 @@ const projects = [
     id: 4,
     title: "User Profile (WebProg)",
     category: "Website",
-    description: "The first project I built in WebProg: a personal profile page.",
+    description: "The first project I built in WebProg.",
     tags: ["HTML", "CSS"],
     highlights: [
+      "My first personal profile page",
       "Built with plain HTML and CSS",
-      "My first hands-on project in WebProg",
-      "Practiced layout, colors and typography",
     ],
     live: "",
     repo: "https://github.com/NethanielAcebes/User-Profile-WebProg",
@@ -64,7 +64,7 @@ const projects = [
     id: 5,
     title: "Personal Developer Portfolio",
     category: "Website",
-    description: "This site: a single page portfolio built for my WebProg midterm.",
+    description: "A website that I made for my WebProg midterms.",
     tags: ["React", "Vite", "Tailwind CSS", "GitHub Pages"],
     highlights: [
       "Persistent dark and light mode using useState, useEffect and localStorage",
@@ -76,5 +76,5 @@ const projects = [
   },
 ];
 
-// Export the array so the Projects section can use it.
+// This exports the array so other files can import it.
 export default projects;
