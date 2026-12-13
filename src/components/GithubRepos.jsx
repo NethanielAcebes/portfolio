@@ -1,83 +1,94 @@
-// useState stores the data, and useEffect runs the fetch when the section loads.
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import SectionTitle from "./SectionTitle";
 
-// Props: username is the GitHub account, and only is the list of repo names we want to show.
-export default function GithubRepos({ username, only }) {
-  // The repos state holds the list we got from GitHub.
+// This finds the project in projects.js that points to the same GitHub repo.
+function findProject(projects, repoName) {
+  return projects.find((p) => p.repo?.toLowerCase().endsWith(`/${repoName.toLowerCase()}`));
+}
+
+// GithubRepos loads my repos from the GitHub API and shows the ones I picked.
+export default function GithubRepos({ username, only = [], projects = [] }) {
   const [repos, setRepos] = useState([]);
-  // The loading state is true while we wait for GitHub to answer.
   const [loading, setLoading] = useState(true);
-  // The error state holds an error message if something goes wrong.
   const [error, setError] = useState("");
 
   useEffect(() => {
-    // The AbortController lets us cancel the request if the component disappears.
     const controller = new AbortController();
 
-    // This async function does the actual fetching.
-    const loadRepos = async () => {
-      // try/catch lets us handle errors without crashing the page.
+    async function loadRepos() {
       try {
-        setLoading(true);
-        setError("");
-        // await pauses here until GitHub answers.
-        const res = await fetch(
-          `https://api.github.com/users/${username}/repos?sort=updated&per_page=100`,
-          { signal: controller.signal }
-        );
-        // If GitHub says something went wrong, we throw an error so the catch block handles it.
-        if (!res.ok) throw new Error(`GitHub responded with status ${res.status}`);
-        // Turn the answer into a JavaScript array.
-        const data = await res.json();
-        // Keep only the repos listed in "only", ignoring upper or lower case.
-        const wanted = only.map((name) => name.toLowerCase());
-        setRepos(data.filter((repo) => wanted.includes(repo.name.toLowerCase())));
+        const res = await fetch(`https://api.github.com/users/${username}/repos?per_page=100`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error(`GitHub answered with status ${res.status}.`);
+        setRepos(await res.json());
       } catch (err) {
-        // Cancelling the request on purpose is not a real error, so we skip it.
+        // An abort only means the page was closed, so it is not a real error.
         if (err.name !== "AbortError") setError(err.message);
       } finally {
-        // finally always runs, so the loading message goes away whether it worked or not.
         if (!controller.signal.aborted) setLoading(false);
       }
-    };
+    }
 
     loadRepos();
-    // The cleanup cancels the request if the component leaves the page.
     return () => controller.abort();
-  }, [username, only]);
+  }, [username]);
+
+  // Keep only the repos I picked, in the same order as my list.
+  const shown = useMemo(() => {
+    if (only.length === 0) return repos;
+    return only
+      .map((name) => repos.find((r) => r.name.toLowerCase() === name.toLowerCase()))
+      .filter(Boolean);
+  }, [repos, only]);
 
   return (
-    <section id="repos" className="mx-auto max-w-6xl px-5 py-24">
-      <SectionTitle label="Chapter III" title="Live from GitHub" subtitle="Selected repositories, fetched from the GitHub API." />
+    <section id="repos" className="px-5 py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionTitle
+          label="Chapter III"
+          title="Live from GitHub"
+          sub="My repositories, loaded from the GitHub API."
+        />
 
-      {/* The loading message shows while we wait. */}
-      {loading && <p className="font-display italic text-muted">Loading repositories...</p>}
+        {loading && <p className="text-muted">Loading repositories...</p>}
+        {error && <p className="text-ember">Could not load repositories: {error}</p>}
 
-      {/* The error message shows in red if the fetch failed. */}
-      {error && (
-        <p className="border border-ember p-4 text-ember" role="alert">
-          Could not load repositories: {error}
-        </p>
-      )}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {shown.map((repo) => {
+            const project = findProject(projects, repo.name);
+            const description = project?.description || repo.description || "No description yet.";
 
-      {/* If the fetch worked but nothing matched, we say so. */}
-      {!loading && !error && repos.length === 0 && (
-        <p className="font-display italic text-muted">No matching repositories found.</p>
-      )}
+            return (
+              <article key={repo.id} className="card flex flex-col">
+                <h3 className="text-xl text-amber">{repo.name}</h3>
+                <p className="mt-3 text-sm">{description}</p>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {/* Each repo becomes a card, and GitHub gives every repo a unique id we use as the key. */}
-        {repos.map(({ id, name, description, language, stargazers_count, html_url }) => (
-          <a key={id} href={html_url} target="_blank" rel="noreferrer" className="card block">
-            <h3 className="text-xl text-neon">{name}</h3>
-            <p className="mt-2 min-h-12 text-sm text-muted">{description || "No description provided."}</p>
-            <div className="mt-4 flex items-center justify-between text-xs uppercase tracking-wider text-amber">
-              <span>{language || "Unknown"}</span>
-              <span>{stargazers_count} stars</span>
-            </div>
-          </a>
-        ))}
+                {project?.highlights && (
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+                    {project.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+
+                <div className="mt-auto flex flex-wrap items-center gap-3 pt-5 text-xs uppercase tracking-wider text-muted">
+                  {repo.language && <span className="tag">{repo.language}</span>}
+                  <span>Updated {new Date(repo.updated_at).toLocaleDateString()}</span>
+                </div>
+
+                <a
+                  href={repo.html_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn mt-4 self-start"
+                >
+                  View Repo
+                </a>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -1,10 +1,8 @@
-/* This one line loads all of Tailwind's utility classes. */
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap");
 @import "tailwindcss";
 
-/* This tells Tailwind that dark mode is turned on by a "dark" class on the page. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* This lets us use our own color variables as Tailwind classes, like text-neon or bg-panel. */
 @theme inline {
   --color-bg: var(--bg);
   --color-panel: var(--panel);
@@ -14,15 +12,10 @@
   --color-neon: var(--neon);
   --color-ember: var(--ember);
   --color-amber: var(--amber);
-}
-
-/* This adds our two custom fonts and the flicker animation to Tailwind. */
-@theme {
-  --font-script: "Great Vibes", "Brush Script MT", cursive;
+  --font-script: "Great Vibes", cursive;
   --font-display: "Playfair Display", Georgia, serif;
   --animate-flicker: flicker 5s infinite;
 
-  /* The flicker animation changes opacity to look like a neon sign. */
   @keyframes flicker {
     0%, 45%, 100% { opacity: 0.55; }
     50% { opacity: 0.2; }
@@ -31,19 +24,19 @@
   }
 }
 
-/* These are the light mode colors, which are the default. */
 :root {
-  --bg: #f3ede0;
-  --panel: #fffaf0;
-  --line: #d6c9b0;
-  --ink: #1c1a17;
-  --muted: #5f5a50;
+  --bg: #e8dcc3;
+  --panel: #f0e6d0;
+  --line: #cdbd9b;
+  --ink: #2a241b;
+  --muted: #5c5444;
   --neon: #0b7a47;
-  --ember: #b3182f;
-  --amber: #9a5f08;
+  --ember: #a3162b;
+  --amber: #8a5506;
+  --glow-a: rgba(163, 22, 43, 0.1);
+  --glow-b: rgba(11, 122, 71, 0.08);
 }
 
-/* These are the dark mode colors, used when the page has the "dark" class. */
 .dark {
   --bg: #050807;
   --panel: #0b100e;
@@ -53,26 +46,27 @@
   --neon: #2bff88;
   --ember: #d7263d;
   --amber: #f2a541;
+  --glow-a: rgba(215, 38, 61, 0.28);
+  --glow-b: rgba(43, 255, 136, 0.16);
 }
 
-/* Base styles apply to plain HTML tags like body and h1. */
 @layer base {
-  /* Smooth scrolling makes the nav links glide to each section. */
   html {
     scroll-behavior: smooth;
   }
 
-  /* The body uses our background and text colors, so changing the theme changes everything. */
   body {
     @apply bg-bg text-ink antialiased leading-relaxed;
   }
 
-  /* All headings use the italic serif font. */
   h1, h2, h3 {
     @apply font-display italic;
   }
 
-  /* This adds a faint film grain over the whole page using a tiny SVG noise image. */
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
   body::after {
     content: "";
     position: fixed;
@@ -84,30 +78,57 @@
   }
 }
 
-/* Component classes are reusable styles that we use in many places. */
 @layer components {
-  /* The .btn class is the outlined neon button. */
   .btn {
     @apply inline-block cursor-pointer border border-neon bg-transparent px-6 py-2 text-sm uppercase tracking-widest text-neon transition hover:bg-neon hover:text-bg;
   }
 
-  /* The .btn-ember class changes the button color to red. */
   .btn-ember {
     @apply border-ember text-ember hover:bg-ember hover:text-white;
   }
 
-  /* The .card class is the dark box with a neon left border. */
   .card {
     @apply border border-l-4 border-line border-l-neon bg-panel p-6 transition duration-300 hover:-translate-y-1 hover:border-l-amber;
   }
 
-  /* The .tag class is the small label used for tech names. */
   .tag {
     @apply border border-line px-2 py-0.5 text-xs uppercase tracking-wider text-amber;
   }
 
-  /* The .field class styles the inputs in the search bar and contact form. */
   .field {
     @apply w-full border border-line bg-bg px-3 py-2 text-ink outline-none focus:border-neon;
+  }
+
+  .glow {
+    text-shadow: 0 0 18px color-mix(in srgb, var(--neon) 40%, transparent);
+  }
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse at 80% 30%, var(--glow-a), transparent 55%),
+    radial-gradient(ellipse at 15% 80%, var(--glow-b), transparent 50%);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
