@@ -1,6 +1,6 @@
 import { useState } from "react";
 import SectionTitle from "./SectionTitle";
-import Icon, { MailIcon } from "./Icon";
+import Icon, { InstagramIcon } from "./Icon";
 
 const emptyForm = { name: "", email: "", message: "" };
 
@@ -20,11 +20,15 @@ function validate({ name, email, message }) {
   return errors;
 }
 
-// Contact has a validated form and the social icon links.
+// Contact has a validated form, the social logos, and my two emails.
 export default function Contact({ socials }) {
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+
+  // The emails are shown as text, and everything else is shown as a logo.
+  const logos = socials.filter((s) => !s.mail);
+  const emails = socials.filter((s) => s.mail);
 
   // Each input updates its own key in the form object.
   const handleChange = (e) => {
@@ -71,22 +75,34 @@ export default function Contact({ socials }) {
 
           <div className="card">
             <h3 className="mb-5 text-2xl text-amber">Find me online</h3>
+
             <ul className="flex flex-wrap gap-6">
-              {socials.map(({ id, label, href, srcs, mail }) => (
+              {logos.map(({ id, label, href, srcs }) => (
                 <li key={id}>
                   <a
                     href={href}
-                    target={mail ? undefined : "_blank"}
+                    target="_blank"
                     rel="noreferrer"
                     aria-label={label}
                     title={label}
-                    className="block text-ink transition hover:-translate-y-1 hover:text-neon"
+                    className="block transition hover:-translate-y-1"
                   >
-                    {mail ? (
-                      <MailIcon className="h-11 w-11" />
+                    {label === "Instagram" ? (
+                      <InstagramIcon className="h-11 w-11" />
                     ) : (
                       <Icon srcs={srcs} name={label} className="h-11 w-11" />
                     )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <ul className="mt-8 space-y-4 border-t border-line pt-6">
+              {emails.map(({ id, label, href, value }) => (
+                <li key={id}>
+                  <span className="block text-xs uppercase tracking-widest text-muted">{label}</span>
+                  <a href={href} className="break-all text-ink transition hover:text-neon">
+                    {value}
                   </a>
                 </li>
               ))}
