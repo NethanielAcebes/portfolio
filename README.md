@@ -1,16 +1,39 @@
-# React + Vite
+# Personal Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A single page portfolio built for my WebProg midterm it consists of who I am, my tech stack, my projects, my live GitHub repositories and how to contact me.
 
-Currently, two official plugins are available:
+**Live site:** https://nethanielacebes.github.io/portfolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+# Built with
 
-## React Compiler
+- React and Vite
+- Tailwind CSS
+- GitHub Pages (deployed with gh-pages)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# Features
 
-## Expanding the Oxlint configuration
+- Persistent dark and light mode using useState, useEffect and localStorage
+- Responsive navbar with a mobile menu
+- Project filter and search using useMemo and useRef
+- Project details popup built with a React portal
+- Live repositories fetched from the GitHub API with loading and error states
+- Contact form with validation
+- Data stored in arrays and rendered with .map(), unique keys and destructured props
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+# Run it locally
+
+1. Clone the repo: `git clone https://github.com/NethanielAcebes/portfolio.git`
+2. Go into the folder: `cd portfolio`
+3. Install the packages: `npm install`
+4. Start the site: `npm run dev`
+5. Open the link shown in the terminal (it ends in `/portfolio/`)
+
+# Project structure
+
+- `src/components/` has the reusable components (Navbar, Hero, About, Projects, GithubRepos, Contact, Footer and more)
+- `src/data/` has the arrays for projects, skills and social links
+- `src/hooks/useTheme.js` handles dark and light mode
+
+## Author
+
+Nethaniel Acebes, BSIT IT252, Asia Pacific College
