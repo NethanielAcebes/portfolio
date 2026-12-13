@@ -40,6 +40,7 @@ export default function About({ skills }) {
       <div className="mx-auto max-w-6xl">
         <SectionTitle label="Chapter I" title="About Me" sub="A little about who I am." />
 
+        {/* These two cards tell who I am and what I like. */}
         <div className="grid gap-8 md:grid-cols-2">
           <div className="card">
             <h3 className="mb-3 text-2xl text-amber">Who I Am</h3>
@@ -54,7 +55,12 @@ export default function About({ skills }) {
           </div>
         </div>
 
-        <h3 className="mb-6 mt-16 text-3xl text-amber">Tech Stack</h3>
+        {/* The hint sits right under the Tech Stack heading so people know the logos are clickable. */}
+        <h3 className="mt-16 text-3xl text-amber">Tech Stack</h3>
+        <p className="mb-6 mt-1 font-display text-sm italic text-muted">
+          Click a logo to visit its official website.
+        </p>
+
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {/* One card per group, and one clickable logo per item inside it. */}
           {skills.map(({ id, group, items }) => (
@@ -67,6 +73,7 @@ export default function About({ skills }) {
 
                   return (
                     <li key={name}>
+                      {/* If the logo has a website, it becomes a link that opens in a new tab. */}
                       {link ? (
                         <a
                           href={link}
@@ -87,10 +94,6 @@ export default function About({ skills }) {
             </div>
           ))}
         </div>
-
-        <p className="mt-6 font-display text-sm italic text-muted">
-          Click a logo to visit its official website.
-        </p>
       </div>
     </section>
   );
