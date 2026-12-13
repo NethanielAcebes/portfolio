@@ -1,7 +1,10 @@
+/* This one line loads all of Tailwind's utility classes. */
 @import "tailwindcss";
 
+/* This tells Tailwind that dark mode is turned on by a "dark" class on the page. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* This lets us use our own color variables as Tailwind classes, like text-neon or bg-panel. */
 @theme inline {
   --color-bg: var(--bg);
   --color-panel: var(--panel);
@@ -13,11 +16,13 @@
   --color-amber: var(--amber);
 }
 
+/* This adds our two custom fonts and the flicker animation to Tailwind. */
 @theme {
   --font-script: "Great Vibes", "Brush Script MT", cursive;
   --font-display: "Playfair Display", Georgia, serif;
   --animate-flicker: flicker 5s infinite;
 
+  /* The flicker animation changes opacity to look like a neon sign. */
   @keyframes flicker {
     0%, 45%, 100% { opacity: 0.55; }
     50% { opacity: 0.2; }
@@ -26,6 +31,7 @@
   }
 }
 
+/* These are the light mode colors, which are the default. */
 :root {
   --bg: #f3ede0;
   --panel: #fffaf0;
@@ -37,6 +43,7 @@
   --amber: #9a5f08;
 }
 
+/* These are the dark mode colors, used when the page has the "dark" class. */
 .dark {
   --bg: #050807;
   --panel: #0b100e;
@@ -48,19 +55,24 @@
   --amber: #f2a541;
 }
 
+/* Base styles apply to plain HTML tags like body and h1. */
 @layer base {
+  /* Smooth scrolling makes the nav links glide to each section. */
   html {
     scroll-behavior: smooth;
   }
 
+  /* The body uses our background and text colors, so changing the theme changes everything. */
   body {
     @apply bg-bg text-ink antialiased leading-relaxed;
   }
 
+  /* All headings use the italic serif font. */
   h1, h2, h3 {
     @apply font-display italic;
   }
 
+  /* This adds a faint film grain over the whole page using a tiny SVG noise image. */
   body::after {
     content: "";
     position: fixed;
@@ -72,23 +84,29 @@
   }
 }
 
+/* Component classes are reusable styles that we use in many places. */
 @layer components {
+  /* The .btn class is the outlined neon button. */
   .btn {
     @apply inline-block cursor-pointer border border-neon bg-transparent px-6 py-2 text-sm uppercase tracking-widest text-neon transition hover:bg-neon hover:text-bg;
   }
 
+  /* The .btn-ember class changes the button color to red. */
   .btn-ember {
     @apply border-ember text-ember hover:bg-ember hover:text-white;
   }
 
+  /* The .card class is the dark box with a neon left border. */
   .card {
     @apply border border-l-4 border-line border-l-neon bg-panel p-6 transition duration-300 hover:-translate-y-1 hover:border-l-amber;
   }
 
+  /* The .tag class is the small label used for tech names. */
   .tag {
     @apply border border-line px-2 py-0.5 text-xs uppercase tracking-wider text-amber;
   }
 
+  /* The .field class styles the inputs in the search bar and contact form. */
   .field {
     @apply w-full border border-line bg-bg px-3 py-2 text-ink outline-none focus:border-neon;
   }

@@ -1,3 +1,8 @@
+// The projects are stored in an array of objects, so we can render them with .map().
+// Each project has a unique id, which React uses as the key.
+// The category is used by the filter buttons, and the tags show the tech used.
+// The highlights are shown inside the details popup.
+// If "live" is empty, the popup hides the Live Site button.
 const projects = [
   {
     id: 1,
@@ -30,7 +35,7 @@ const projects = [
   {
     id: 3,
     title: "MOBPROG Personal Profile",
-    category: "Web App",
+    category: "Website",
     description: "A Wong Kar-wai inspired profile site with a looping film-strip gallery and a night and day theme.",
     tags: ["React", "Router", "Sass", "Vercel"],
     highlights: [
@@ -45,12 +50,31 @@ const projects = [
     id: 4,
     title: "User Profile (WebProg)",
     category: "Website",
-    description: "My first personal profile page built for WebProg.",
+    description: "The first project I built in WebProg: a personal profile page.",
     tags: ["HTML", "CSS"],
-    highlights: ["Add what you built", "Add what you learned"],
+    highlights: [
+      "Built with plain HTML and CSS",
+      "My first hands-on project in WebProg",
+      "Practiced layout, colors and typography",
+    ],
     live: "",
     repo: "https://github.com/NethanielAcebes/User-Profile-WebProg",
   },
+  {
+    id: 5,
+    title: "Personal Developer Portfolio",
+    category: "Website",
+    description: "This site: a single page portfolio built for my WebProg midterm.",
+    tags: ["React", "Vite", "Tailwind CSS", "GitHub Pages"],
+    highlights: [
+      "Persistent dark and light mode using useState, useEffect and localStorage",
+      "Project filter, search and a details modal",
+      "Live repositories fetched from the GitHub API",
+    ],
+    live: "https://nethanielacebes.github.io/portfolio/",
+    repo: "https://github.com/NethanielAcebes/portfolio",
+  },
 ];
 
+// Export the array so the Projects section can use it.
 export default projects;
