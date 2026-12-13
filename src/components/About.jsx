@@ -87,6 +87,10 @@ export default function About({ skills }) {
             </div>
           ))}
         </div>
+
+        <p className="mt-6 font-display text-sm italic text-muted">
+          Click a logo to visit its official website.
+        </p>
       </div>
     </section>
   );
