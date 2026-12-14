@@ -8,7 +8,7 @@ A single page portfolio built for my WebProg midterm it consists of who I am, my
 
 - React and Vite
 - Tailwind CSS
-- GitHub Pages (deployed with gh-pages)
+- GitHub Pages 
 
 # Features
 
